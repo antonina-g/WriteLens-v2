@@ -1,4 +1,4 @@
-from rest_framework import generics
+from rest_framework import generics, mixins
 from rest_framework.authentication import TokenAuthentication
 from rest_framework.permissions import IsAuthenticated
 
@@ -18,10 +18,13 @@ class EssayListCreateView(generics.ListCreateAPIView):
         serializer.save(user=self.request.user)
 
 
-class EssayDetailView(generics.RetrieveAPIView):
+class EssayDetailView(generics.RetrieveDestroyAPIView, mixins.UpdateModelMixin):
     serializer_class = EssaySerializer
     authentication_classes = [TokenAuthentication]
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
         return Essay.objects.filter(user=self.request.user)
+
+    def patch(self, request, *args, **kwargs):
+        return self.partial_update(request, *args, **kwargs)
