@@ -68,3 +68,59 @@ class EssayAPITests(APITestCase):
         response = self.client.get(reverse("essay-list"))
 
         self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
+
+    def test_user_can_patch_own_essay(self):
+        essay = Essay.objects.create(user=self.user, text="Original essay.")
+
+        response = self.client.patch(
+            reverse("essay-detail", kwargs={"pk": essay.id}),
+            {"text": "Updated essay."},
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        essay.refresh_from_db()
+        self.assertEqual(essay.text, "Updated essay.")
+
+    def test_user_can_delete_own_essay(self):
+        essay = Essay.objects.create(user=self.user, text="My essay.")
+
+        response = self.client.delete(
+            reverse("essay-detail", kwargs={"pk": essay.id})
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
+        self.assertFalse(Essay.objects.filter(pk=essay.id).exists())
+
+    def test_user_cannot_patch_another_users_essay(self):
+        other_user = User.objects.create_user(
+            username="other@example.com",
+            email="other@example.com",
+            password="CobaltRiver!47",
+        )
+        essay = Essay.objects.create(user=other_user, text="Private essay.")
+
+        response = self.client.patch(
+            reverse("essay-detail", kwargs={"pk": essay.id}),
+            {"text": "Changed essay."},
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+        essay.refresh_from_db()
+        self.assertEqual(essay.text, "Private essay.")
+
+    def test_user_cannot_delete_another_users_essay(self):
+        other_user = User.objects.create_user(
+            username="other@example.com",
+            email="other@example.com",
+            password="CobaltRiver!47",
+        )
+        essay = Essay.objects.create(user=other_user, text="Private essay.")
+
+        response = self.client.delete(
+            reverse("essay-detail", kwargs={"pk": essay.id})
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+        self.assertTrue(Essay.objects.filter(pk=essay.id).exists())
