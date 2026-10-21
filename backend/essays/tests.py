@@ -124,3 +124,36 @@ class EssayAPITests(APITestCase):
 
         self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
         self.assertTrue(Essay.objects.filter(pk=essay.id).exists())
+
+    def test_essay_creation_saves_title_and_prompt(self):
+        response = self.client.post(
+            reverse("essay-list"),
+            {
+                "title": "My first essay",
+                "prompt": "Describe your favorite book.",
+                "text": "This is my English essay.",
+            },
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        essay = Essay.objects.get()
+        self.assertEqual(essay.title, "My first essay")
+        self.assertEqual(essay.prompt, "Describe your favorite book.")
+        self.assertEqual(response.data["title"], "My first essay")
+        self.assertEqual(
+            response.data["prompt"],
+            "Describe your favorite book.",
+        )
+
+    def test_essay_creation_allows_missing_title_and_prompt(self):
+        response = self.client.post(
+            reverse("essay-list"),
+            {"text": "This is my English essay."},
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        essay = Essay.objects.get()
+        self.assertEqual(essay.title, "")
+        self.assertEqual(essay.prompt, "")
