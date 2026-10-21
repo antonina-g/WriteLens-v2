@@ -9,6 +9,8 @@ class Essay(models.Model):
         related_name="essays",
     )
     text = models.TextField()
+    title = models.CharField(max_length=200, blank=True, default="")
+    prompt = models.TextField(blank=True, default="")
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
