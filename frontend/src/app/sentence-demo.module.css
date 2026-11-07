@@ -1,0 +1,140 @@
+.demo {
+  width: 100%;
+  min-width: 0;
+  color: #f5f0fb;
+}
+
+.label {
+  margin: 0 0 12px;
+  color: #c7b5dc;
+  font-size: 9px;
+  line-height: 1.5;
+  letter-spacing: 1.5px;
+}
+
+.controls {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid #ffffff24;
+  border-radius: 100px;
+  background: #100c2480;
+}
+
+.controls button {
+  min-width: 70px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 100px;
+  background: transparent;
+  color: #c7b5dc;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.controls button[aria-pressed="true"] {
+  background: #edc69b;
+  color: #24172e;
+}
+
+.controls button:focus-visible {
+  outline: 2px solid #edc69b;
+  outline-offset: 4px;
+}
+
+.sentence {
+  min-height: 4.8em;
+  margin: 18px 0 14px;
+  color: #fff3e4;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(18px, 1.65vw, 28px);
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+.words {
+  display: block;
+  animation: appear 260ms ease-out both;
+}
+
+.sentence mark {
+  padding: 1px 3px;
+  border-radius: 3px;
+  background: #edc69b26;
+  color: #ffdbac;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.explanation {
+  min-height: 5em;
+  margin: 0;
+  color: #c9bfd7;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.note {
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid #ffffff20;
+  color: #b5a9c4;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1050px) {
+  .label {
+    margin-bottom: 8px;
+  }
+
+  .controls button {
+    min-width: 60px;
+  }
+
+  .sentence {
+    margin: 12px 0 10px;
+    font-size: 17px;
+  }
+
+  .explanation {
+    font-size: 11px;
+  }
+
+  .note {
+    margin-top: 8px;
+    padding-top: 8px;
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 760px) {
+  .sentence {
+    font-size: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .words {
+    animation: none;
+  }
+
+  .controls button {
+    transition: none;
+  }
+}
