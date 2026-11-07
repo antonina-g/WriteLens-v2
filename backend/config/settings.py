@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'rest_framework',
     'accounts.apps.AccountsConfig',
     'rest_framework.authtoken',
+    'essays.apps.EssaysConfig',
 ]
 
 MIDDLEWARE = [
