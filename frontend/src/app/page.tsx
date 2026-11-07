@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import FloatingPages from "./floating-pages";
+import AccountPanel from "./account-panel";
 import demoStyles from "./sentence-demo.module.css";
 
 function SentenceDemo() {
@@ -73,8 +74,6 @@ function SentenceDemo() {
 
 export default function Home() {
   const worldRef = useRef<HTMLElement>(null);
-  const [showPassword, setShowPassword] = useState(false);
-  const [message, setMessage] = useState("");
 
   useEffect(() => {
     const root = worldRef.current;
@@ -83,6 +82,7 @@ export default function Home() {
     const chapters = Array.from(
       root.querySelectorAll<HTMLElement>(".world-chapter"),
     );
+
     const hero = root.querySelector<HTMLElement>(".journey-hero");
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -106,6 +106,7 @@ export default function Home() {
           "--heading-shift",
           reduced ? "0px" : `${progress * -45}px`,
         );
+
         hero.style.setProperty(
           "--mist-shift",
           reduced ? "0px" : `${progress * 35}px`,
@@ -119,23 +120,28 @@ export default function Home() {
         const enter = clamp(
           (height * 0.94 - rect.top) / (height * 0.42),
         );
+
         const progress = clamp(
           (height - rect.top) / (height + rect.height),
         );
 
         chapter.classList.toggle("is-in-view", visible);
+
         chapter.style.setProperty(
           "--copy-opacity",
           String(reduced ? 1 : enter),
         );
+
         chapter.style.setProperty(
           "--copy-y",
           reduced ? "0px" : `${(1 - enter) * 48}px`,
         );
+
         chapter.style.setProperty(
           "--object-y",
           reduced ? "0px" : `${(0.5 - progress) * 50}px`,
         );
+
         chapter.style.setProperty(
           "--lens-angle",
           reduced ? "0deg" : `${-4 + progress * 8}deg`,
@@ -163,11 +169,6 @@ export default function Home() {
       root.classList.remove("motion-enabled");
     };
   }, []);
-
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setMessage("Это демонстрационная форма. Вход ещё не подключён к API.");
-  }
 
   return (
     <div className="site journey-site">
@@ -338,73 +339,7 @@ export default function Home() {
             </div>
           </section>
 
-          <section className="auth-card" aria-labelledby="login-title">
-            <span className="card-label">ЛИЧНЫЙ КАБИНЕТ</span>
-            <h2 id="login-title">Рады видеть вас</h2>
-
-            <p className="card-description">
-              Войдите в свой аккаунт WriteLens.
-            </p>
-
-            <form onSubmit={handleSubmit}>
-              <div className="field">
-                <label htmlFor="email">Электронная почта</label>
-
-                <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  placeholder="you@example.com"
-                  autoComplete="email"
-                  autoCapitalize="none"
-                  spellCheck={false}
-                  required
-                />
-              </div>
-
-              <div className="field">
-                <label htmlFor="password">Пароль</label>
-
-                <div className="password-field">
-                  <input
-                    id="password"
-                    name="password"
-                    type={showPassword ? "text" : "password"}
-                    placeholder="Введите пароль"
-                    autoComplete="current-password"
-                    required
-                  />
-
-                  <button
-                    className="password-toggle"
-                    type="button"
-                    onClick={() => setShowPassword((previous) => !previous)}
-                    aria-label={
-                      showPassword ? "Скрыть пароль" : "Показать пароль"
-                    }
-                    aria-pressed={showPassword}
-                  >
-                    {showPassword ? "Скрыть" : "Показать"}
-                  </button>
-                </div>
-              </div>
-
-              <button className="primary-button" type="submit">
-                Войти <span aria-hidden="true">↗</span>
-              </button>
-
-              <p className="form-message" role="status">
-                {message}
-              </p>
-            </form>
-
-            <div className="card-bottom">
-              <span>Ещё нет аккаунта?</span>
-              <span className="registration-note">
-                Регистрация — скоро
-              </span>
-            </div>
-          </section>
+          <AccountPanel />
         </div>
       </main>
 
