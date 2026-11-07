@@ -992,3 +992,133 @@ input:focus {
   font-size: 0;
   line-height: 0;
 }
+/* Авторизация и аккаунт */
+
+.wl-auth-fields {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.wl-auth-fields:disabled .primary-button,
+.auth-card .primary-button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+  transform: none;
+}
+
+.wl-account-avatar {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  margin: 28px 0 22px;
+  border: 1px solid #edc69b55;
+  border-radius: 20px;
+  background: #edc69b12;
+  color: #edc69b;
+  font-family: Georgia, serif;
+  font-size: 34px;
+}
+
+.auth-card h2 {
+  overflow-wrap: anywhere;
+}
+
+.wl-account-details {
+  margin: 28px 0;
+}
+
+.wl-account-details > div {
+  padding: 17px 0;
+  border-bottom: 1px solid #ffffff14;
+}
+
+.wl-account-details dt {
+  margin-bottom: 8px;
+  color: #b6aabd;
+  font-size: 12px;
+}
+
+.wl-account-details dd {
+  margin: 0;
+  color: #f7f0fa;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.wl-account-note {
+  margin: 20px 0;
+  color: #b6aabd;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.wl-auth-error,
+.wl-auth-notice {
+  margin: 18px 0 0;
+  padding: 13px 15px;
+  border: 1px solid #efa6ab35;
+  border-radius: 12px;
+  background: #b5425014;
+  color: #ffc4c8;
+  font-size: 13px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.wl-auth-notice {
+  border-color: #edc69b35;
+  background: #edc69b0a;
+  color: #edc69b;
+}
+
+.wl-session-loading {
+  padding: 40px 0;
+  text-align: center;
+}
+
+.wl-spinner {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: wl-spin 800ms linear infinite;
+}
+
+.auth-card .registration-note {
+  color: #edc69b;
+  text-underline-offset: 4px;
+}
+
+.auth-card input:-webkit-autofill,
+.auth-card input:-webkit-autofill:hover,
+.auth-card input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #f7f0fa;
+  -webkit-box-shadow: 0 0 0 1000px #171124 inset;
+  box-shadow: 0 0 0 1000px #171124 inset;
+  caret-color: #f7f0fa;
+}
+
+.auth-card input:autofill {
+  background: #171124;
+  color: #f7f0fa;
+  box-shadow: 0 0 0 1000px #171124 inset;
+}
+
+@keyframes wl-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wl-spinner {
+    animation: none;
+  }
+}
