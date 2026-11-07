@@ -189,3 +189,27 @@ class EssayAPITests(APITestCase):
         )
 
         self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+
+    def test_essay_creation_rejects_blank_text(self):
+        response = self.client.post(
+            reverse("essay-list"),
+            {"text": "   "},
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertIn("text", response.data)
+        self.assertEqual(Essay.objects.count(), 0)
+
+    def test_user_cannot_update_essay_with_blank_text(self):
+        essay = Essay.objects.create(user=self.user, text="Original essay.")
+
+        response = self.client.patch(
+            reverse("essay-detail", kwargs={"pk": essay.id}),
+            {"text": "   "},
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        essay.refresh_from_db()
+        self.assertEqual(essay.text, "Original essay.")
