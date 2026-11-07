@@ -4,7 +4,7 @@ from rest_framework import status
 from rest_framework.authtoken.models import Token
 from rest_framework.test import APITestCase
 
-from .models import Essay
+from .models import Essay, EssayEvaluation
 
 User = get_user_model()
 
@@ -157,3 +157,35 @@ class EssayAPITests(APITestCase):
         essay = Essay.objects.get()
         self.assertEqual(essay.title, "")
         self.assertEqual(essay.prompt, "")
+
+    def test_user_can_list_own_essay_evaluations(self):
+        essay = Essay.objects.create(user=self.user, text="My essay.")
+        evaluation = EssayEvaluation.objects.create(essay=essay)
+
+        response = self.client.get(
+            reverse(
+                "essay-evaluation-list",
+                kwargs={"essay_pk": essay.id},
+            )
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(len(response.data), 1)
+        self.assertEqual(response.data[0]["id"], evaluation.id)
+
+    def test_user_cannot_list_another_users_essay_evaluations(self):
+        other_user = User.objects.create_user(
+            username="other@example.com",
+            email="other@example.com",
+            password="CobaltRiver!47",
+        )
+        essay = Essay.objects.create(user=other_user, text="Private essay.")
+
+        response = self.client.get(
+            reverse(
+                "essay-evaluation-list",
+                kwargs={"essay_pk": essay.id},
+            )
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
