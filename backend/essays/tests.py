@@ -3,6 +3,8 @@ from django.urls import reverse
 from rest_framework import status
 from rest_framework.authtoken.models import Token
 from rest_framework.test import APITestCase
+from unittest.mock import patch
+from .services import EvaluationServiceError
 
 from .models import Essay, EssayEvaluation
 
@@ -213,3 +215,129 @@ class EssayAPITests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
         essay.refresh_from_db()
         self.assertEqual(essay.text, "Original essay.")
+
+    def valid_evaluation_result(self):
+        return {
+            "overall_level": "B2",
+            "feedback": "Эссе хорошо раскрывает тему.",
+            "criteria": [
+                {
+                    "name": "grammar",
+                    "level": "B1",
+                    "rationale": "Грамматика в целом понятна.",
+                    "evidence": [
+                        {
+                            "quote": "I go to school every day.",
+                            "analysis": "Предложение грамматически понятно.",
+                            "suggestion": None,
+                        }
+                    ],
+                },
+                {
+                    "name": "lexical_resource",
+                    "level": "B2",
+                    "rationale": "Лексика подходит теме.",
+                    "evidence": [
+                        {
+                            "quote": "This is important.",
+                            "analysis": "Смысл выражен понятными словами.",
+                            "suggestion": None,
+                        }
+                    ],
+                },
+                {
+                    "name": "coherence_cohesion",
+                    "level": "B1",
+                    "rationale": "Мысли связаны простым переходом.",
+                    "evidence": [
+                        {
+                            "quote": "First, I learn new things.",
+                            "analysis": "Связка обозначает последовательность.",
+                            "suggestion": None,
+                        }
+                    ],
+                },
+            ],
+        }
+
+    def test_user_can_create_essay_evaluation(self):
+        essay = Essay.objects.create(
+            user=self.user,
+            text=(
+                "I go to school every day. "
+                "This is important. "
+                "First, I learn new things."
+            ),
+        )
+
+        with patch(
+            "essays.views.evaluate_essay_text",
+            return_value=self.valid_evaluation_result(),
+        ) as evaluate:
+            response = self.client.post(
+                reverse(
+                    "essay-evaluation-list",
+                    kwargs={"essay_pk": essay.id},
+                ),
+                {},
+                format="json",
+            )
+
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        evaluation = EssayEvaluation.objects.get(essay=essay)
+        self.assertEqual(
+            evaluation.status,
+            EssayEvaluation.Status.COMPLETED,
+        )
+        self.assertEqual(evaluation.overall_level, "B2")
+        self.assertIsNotNone(evaluation.completed_at)
+        evaluate.assert_called_once_with(
+            essay_text=essay.text,
+            prompt=essay.prompt,
+        )
+
+    def test_failed_provider_call_is_saved_as_failed_evaluation(self):
+        essay = Essay.objects.create(user=self.user, text="My essay.")
+
+        with patch(
+            "essays.views.evaluate_essay_text",
+            side_effect=EvaluationServiceError("private provider details"),
+        ):
+            response = self.client.post(
+                reverse(
+                    "essay-evaluation-list",
+                    kwargs={"essay_pk": essay.id},
+                ),
+                {},
+                format="json",
+            )
+
+        self.assertEqual(response.status_code, status.HTTP_502_BAD_GATEWAY)
+        evaluation = EssayEvaluation.objects.get(essay=essay)
+        self.assertEqual(evaluation.status, EssayEvaluation.Status.FAILED)
+        self.assertIsNotNone(evaluation.completed_at)
+        self.assertNotIn("private provider details", str(response.data))
+
+    def test_user_cannot_evaluate_another_users_essay(self):
+        other_user = User.objects.create_user(
+            username="other@example.com",
+            email="other@example.com",
+            password="CobaltRiver!47",
+        )
+        essay = Essay.objects.create(user=other_user, text="Private essay.")
+
+        with patch("essays.views.evaluate_essay_text") as evaluate:
+            response = self.client.post(
+                reverse(
+                    "essay-evaluation-list",
+                    kwargs={"essay_pk": essay.id},
+                ),
+                {},
+                format="json",
+            )
+
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+        self.assertFalse(
+            EssayEvaluation.objects.filter(essay=essay).exists()
+        )
+        evaluate.assert_not_called()
