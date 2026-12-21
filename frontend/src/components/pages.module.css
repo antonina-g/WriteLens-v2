@@ -1,0 +1,796 @@
+.page {
+  display: grid;
+  gap: 24px;
+  padding-top: 40px;
+}
+
+/* ---------- заголовок страницы ---------- */
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--wl-line);
+}
+
+.headTitle {
+  margin-top: 16px;
+  max-width: 16ch;
+  font-size: clamp(56px, 8vw, 120px);
+  overflow-wrap: anywhere;
+}
+
+.headAside {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.headMeta {
+  color: var(--wl-muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.bigCount {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-right: 8px;
+  font-family: var(--wl-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 64px;
+  line-height: 1;
+  color: var(--wl-lime);
+}
+
+.bigCount small {
+  color: var(--wl-muted);
+  font-family: var(--wl-body);
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.back {
+  justify-self: start;
+  color: var(--wl-muted);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.back:hover {
+  color: var(--wl-lime);
+}
+
+.empty {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  padding: 40px;
+}
+
+.empty p {
+  margin: 0;
+  color: var(--wl-muted);
+  font-size: 15px;
+}
+
+.emptyTitle {
+  font-size: 56px;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 40px 0;
+  color: var(--wl-muted);
+  font-size: 14px;
+}
+
+/* ---------- список эссе (как lineup) ---------- */
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto auto;
+  gap: 20px;
+  align-items: center;
+  padding: 20px 4px;
+  border-bottom: 1px solid var(--wl-line);
+  transition: background 0.2s ease;
+}
+
+.row:hover {
+  background: linear-gradient(90deg, rgba(139, 92, 246, 0.12), transparent 70%);
+}
+
+.rowIndex {
+  color: var(--wl-faint);
+  font-family: var(--wl-display);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 22px;
+}
+
+.rowMain {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.rowTitle {
+  overflow: hidden;
+  font-family: var(--wl-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(26px, 3vw, 40px);
+  line-height: 1;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 0.18s ease;
+}
+
+.rowMain:hover .rowTitle {
+  color: var(--wl-lime);
+}
+
+.rowMeta {
+  color: var(--wl-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.rowLevel {
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+}
+
+.rowLevel small {
+  color: var(--wl-faint);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.rowDelete {
+  min-width: 120px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  color: var(--wl-faint);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.rowDelete:hover,
+.rowDeleteConfirm {
+  border-color: rgba(255, 106, 69, 0.45);
+  color: var(--wl-coral);
+}
+
+/* ---------- страница эссе ---------- */
+
+.history {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.history > span {
+  margin-right: 6px;
+}
+
+.historyItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--wl-line-strong);
+  border-radius: 999px;
+  background: none;
+  color: var(--wl-muted);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.historyItem strong {
+  color: var(--wl-text);
+  font-family: var(--wl-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 16px;
+}
+
+.historyOn {
+  border-color: var(--wl-lime);
+  background: var(--wl-lime-soft);
+}
+
+.historyOn strong {
+  color: var(--wl-lime);
+}
+
+.historyFailed {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.historyFailed strong {
+  color: var(--wl-coral);
+}
+
+.plainText {
+  padding: clamp(20px, 3vw, 40px);
+}
+
+.plainText p {
+  margin: 0;
+  color: #e7e4ee;
+  font-size: 17px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+}
+
+.plainText .plainPrompt {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px dashed var(--wl-line-strong);
+  color: var(--wl-muted);
+  font-size: 15px;
+}
+
+.plainPrompt span {
+  color: var(--wl-lime);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.plainText .plainNote {
+  margin-top: 20px;
+  color: var(--wl-faint);
+  font-size: 14px;
+}
+
+/* ---------- плитки ---------- */
+
+.tiles {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(3, 1fr);
+  gap: 14px;
+}
+
+.tile {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 22px;
+  border: 1px solid var(--wl-line);
+  border-radius: var(--wl-radius);
+  background: linear-gradient(180deg, var(--wl-surface-2), var(--wl-surface));
+}
+
+.tileHero {
+  border-color: transparent;
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgba(230, 75, 245, 0.5), transparent 55%),
+    linear-gradient(120deg, #2a0f63, #7a3df0);
+}
+
+.tileLabel {
+  color: var(--wl-muted);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.tileHero .tileLabel {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.tileNumber,
+.tileLevel {
+  font-family: var(--wl-display);
+  font-style: italic;
+  font-weight: 900;
+  line-height: 0.9;
+}
+
+.tileNumber {
+  font-size: 64px;
+}
+
+.tileLevel {
+  color: var(--wl-lime);
+  font-size: 104px;
+  text-shadow: 0 0 30px rgba(214, 255, 61, 0.35);
+}
+
+.tileSub {
+  display: grid;
+  gap: 6px;
+  color: var(--wl-muted);
+  font-size: 13px;
+}
+
+.tileHero .tileSub {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.up,
+.down {
+  font-style: normal;
+  font-weight: 800;
+  font-size: 12px;
+}
+
+.up {
+  color: var(--wl-lime);
+}
+
+.down {
+  color: #ffb5a3;
+}
+
+/* ---------- панели ---------- */
+
+.panel {
+  display: grid;
+  gap: 18px;
+  padding: 24px;
+}
+
+.panelHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.panelTitle {
+  margin: 10px 0 0;
+  font-family: var(--wl-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 32px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.panelNote {
+  margin: 0;
+  color: var(--wl-faint);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.panelEmpty {
+  margin: 0;
+  color: var(--wl-muted);
+  font-size: 15px;
+}
+
+.panelEmpty a,
+.panelLink {
+  color: var(--wl-lime);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.panelEmpty strong {
+  color: var(--wl-lime);
+}
+
+.twoCols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+/* ---------- график ---------- */
+
+.chartWrap {
+  position: relative;
+  width: 100%;
+}
+
+.chartWrap svg {
+  display: block;
+}
+
+.chartTip {
+  position: absolute;
+  z-index: 5;
+  display: grid;
+  gap: 2px;
+  min-width: 160px;
+  max-width: 220px;
+  padding: 10px 12px;
+  border: 1px solid var(--wl-line-strong);
+  border-radius: 10px;
+  background: rgba(23, 21, 31, 0.97);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  transform: translate(-50%, -100%);
+}
+
+.chartTip strong {
+  color: var(--wl-lime);
+  font-family: var(--wl-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.chartTip span {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chartTip small {
+  color: var(--wl-muted);
+  font-size: 11px;
+}
+
+/* ---------- горизонтальные бары ---------- */
+
+.bars {
+  --label-w: 150px;
+  --value-w: 56px;
+  display: grid;
+  gap: 14px;
+}
+
+.barRow {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--label-w) minmax(0, 1fr) var(--value-w);
+  gap: 14px;
+  align-items: center;
+}
+
+.barLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--wl-text);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.barLabel svg {
+  color: var(--wl-violet-2);
+  flex: none;
+}
+
+.barTrack {
+  height: 14px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.barFill {
+  display: block;
+  height: 100%;
+  border-radius: 0 4px 4px 0;
+  background: var(--wl-lime);
+  transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.barCoral {
+  background: var(--wl-coral);
+}
+
+.barValue {
+  color: var(--wl-text);
+  font-size: 14px;
+  font-weight: 800;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.barRow[data-tip]:hover::after {
+  content: attr(data-tip);
+  position: absolute;
+  z-index: 5;
+  bottom: calc(100% + 8px);
+  left: calc(var(--label-w) + 14px);
+  padding: 8px 12px;
+  border: 1px solid var(--wl-line-strong);
+  border-radius: 8px;
+  background: rgba(23, 21, 31, 0.97);
+  color: var(--wl-text);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+.barRow:hover .barTrack {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.barScale {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  margin: -6px calc(56px + 14px) 0 calc(150px + 14px);
+  color: var(--wl-faint);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.barScale span {
+  text-align: right;
+}
+
+/* ---------- последние ---------- */
+
+.recent {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recent li + li {
+  border-top: 1px solid var(--wl-line);
+}
+
+.recent a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+  padding: 12px 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.recent a:hover .recentTitle {
+  color: var(--wl-lime);
+}
+
+.recentTitle {
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recentDate {
+  color: var(--wl-faint);
+  font-size: 12px;
+}
+
+/* ---------- профиль ---------- */
+
+.profileHero {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 36px;
+  align-items: center;
+  min-height: 340px;
+  padding: 40px 0;
+}
+
+.profileOrb {
+  top: -120px;
+  right: -60px;
+  opacity: 0.85;
+}
+
+.profileAvatar {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(214, 255, 61, 0.45), transparent 55%),
+    linear-gradient(140deg, #6d35e8, #e64bf5);
+  color: #fff;
+  font-family: var(--wl-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 84px;
+  box-shadow:
+    0 0 0 6px var(--wl-bg),
+    0 0 0 8px var(--wl-lime),
+    0 30px 80px rgba(139, 92, 246, 0.45);
+}
+
+.profileInfo {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+
+.profileName {
+  margin-top: 14px;
+  font-size: clamp(48px, 7vw, 104px);
+  overflow-wrap: anywhere;
+}
+
+.profileEmail {
+  margin: 12px 0 0;
+  color: var(--wl-muted);
+  font-size: 16px;
+}
+
+.profileActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.profileTicket {
+  z-index: 3;
+  top: 30px;
+  right: 6%;
+  font-size: 54px;
+  transform: rotate(8deg);
+}
+
+.path {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.pathStep {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 14px;
+  border: 1px solid var(--wl-line);
+  border-radius: 10px;
+  color: var(--wl-faint);
+}
+
+.pathStep strong {
+  font-family: var(--wl-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.pathStep span {
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.pathStep small {
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.pathDone {
+  border-color: rgba(214, 255, 61, 0.3);
+  background: var(--wl-lime-soft);
+  color: var(--wl-text);
+}
+
+.pathNow {
+  border-color: var(--wl-lime);
+  background: var(--wl-lime);
+  color: var(--wl-ink);
+  box-shadow: 0 0 30px rgba(214, 255, 61, 0.3);
+}
+
+.pathNext {
+  border-style: dashed;
+  border-color: var(--wl-violet-2);
+  color: var(--wl-text);
+}
+
+/* ---------- адаптив ---------- */
+
+@media (max-width: 1000px) {
+  .tiles {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .twoCols {
+    grid-template-columns: 1fr;
+  }
+
+  .path {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .row {
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+  }
+
+  .rowDelete {
+    grid-column: 2 / -1;
+    justify-self: start;
+    min-width: 0;
+    padding-left: 0;
+  }
+
+  .profileHero {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .profileAvatar {
+    width: 120px;
+    height: 120px;
+    font-size: 56px;
+  }
+
+  .profileTicket {
+    font-size: 36px;
+  }
+
+  .bars {
+    --label-w: 110px;
+  }
+
+  .barScale {
+    margin-left: calc(110px + 14px);
+  }
+}
+
+@media (max-width: 480px) {
+  .tiles {
+    grid-template-columns: 1fr;
+  }
+
+  .path {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

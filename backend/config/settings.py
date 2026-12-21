@@ -19,6 +19,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY", "")
 DEEPSEEK_MODEL = os.getenv("DEEPSEEK_MODEL", "deepseek-v4-pro")
+DEEPSEEK_VOICE_MODEL = os.getenv("DEEPSEEK_VOICE_MODEL", "deepseek-flash")
+DEEPSEEK_TTS_VOICE = os.getenv("DEEPSEEK_TTS_VOICE", "stella")
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
@@ -45,6 +47,8 @@ INSTALLED_APPS = [
     'accounts.apps.AccountsConfig',
     'rest_framework.authtoken',
     'essays.apps.EssaysConfig',
+    'voice.apps.VoiceConfig',
+    'vocab.apps.VocabConfig',
 ]
 
 MIDDLEWARE = [

@@ -1,164 +1,44 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { ApiError, authApi, getToken, setToken, type User } from "@/lib/api";
 
-type User = {
-  id: number;
-  email: string;
-  first_name: string;
-  last_name: string;
-};
-
-type AuthResponse = {
-  token: string;
-  user: User;
-};
-
-const STORAGE_KEY = "writelens.session";
-
-class ApiError extends Error {
-  constructor(
-    message: string,
-    public status: number,
-  ) {
-    super(message);
-  }
-}
-
-async function api<T>(
-  action: "login" | "me" | "logout",
-  options: {
-    token?: string;
-    body?: { email: string; password: string };
-    signal?: AbortSignal;
-  } = {},
-): Promise<T> {
-  const controller = new AbortController();
-  const timeout = window.setTimeout(() => controller.abort(), 20000);
-  const abort = () => controller.abort();
-
-  options.signal?.addEventListener("abort", abort, { once: true });
-
-  try {
-    if (options.signal?.aborted) controller.abort();
-
-    const response = await fetch(`/backend/auth/${action}`, {
-      method: action === "me" ? "GET" : "POST",
-      headers: {
-        Accept: "application/json",
-        ...(options.body ? { "Content-Type": "application/json" } : {}),
-        ...(options.token
-          ? { Authorization: `Token ${options.token}` }
-          : {}),
-      },
-      body: options.body ? JSON.stringify(options.body) : undefined,
-      signal: controller.signal,
-      cache: "no-store",
-    });
-
-    const data =
-      response.status === 204
-        ? null
-        : await response.json().catch(() => null);
-
-    if (!response.ok) {
-      const detail =
-        typeof data?.detail === "string" && /[а-яё]/i.test(data.detail)
-          ? data.detail
-          : "";
-
-      throw new ApiError(
-        response.status >= 500
-          ? "Сервис временно недоступен. Проверьте, запущен ли Django."
-          : detail ||
-              (action === "login" && response.status === 401
-                ? "Неверный email или пароль."
-                : "Не удалось выполнить запрос. Попробуйте ещё раз."),
-        response.status,
-      );
-    }
-
-    if (response.status !== 204 && !data) {
-      throw new Error("Сервер вернул неожиданный ответ.");
-    }
-
-    return data as T;
-  } catch (cause) {
-    if (cause instanceof ApiError) throw cause;
-
-    throw new Error(
-      controller.signal.aborted
-        ? "Сервер не ответил вовремя. Попробуйте ещё раз."
-        : "Не удалось связаться с сервером. Проверьте подключение и запуск Django.",
-    );
-  } finally {
-    window.clearTimeout(timeout);
-    options.signal?.removeEventListener("abort", abort);
-  }
-}
-
-function saveToken(token: string | null) {
-  try {
-    if (token) {
-      sessionStorage.setItem(STORAGE_KEY, token);
-    } else {
-      sessionStorage.removeItem(STORAGE_KEY);
-    }
-    return true;
-  } catch {
-    return false;
-  }
-}
-
+// Карточка на лендинге. Сам профиль теперь живёт на /profile,
+// здесь только вход и быстрые ссылки в кабинет.
 export default function AccountPanel() {
+  const router = useRouter();
   const [user, setUser] = useState<User | null>(null);
   const [checking, setChecking] = useState(true);
   const [busy, setBusy] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
-  const tokenRef = useRef<string | null>(null);
   const busyRef = useRef(false);
 
   useEffect(() => {
     const controller = new AbortController();
 
-    async function restoreSession() {
+    async function restore() {
       try {
-        const token = sessionStorage.getItem(STORAGE_KEY);
-        if (!token) return;
-
-        tokenRef.current = token;
-
-        const account = await api<User>("me", {
-          token,
-          signal: controller.signal,
-        });
-
+        if (!getToken()) return;
+        const account = await authApi.me(controller.signal);
         if (!controller.signal.aborted) setUser(account);
       } catch (cause) {
         if (controller.signal.aborted) return;
-
-        if (
-          cause instanceof ApiError &&
-          [401, 403].includes(cause.status)
-        ) {
-          saveToken(null);
-          tokenRef.current = null;
+        if (cause instanceof ApiError && [401, 403].includes(cause.status)) {
+          setToken(null);
           setNotice("Сессия завершена. Войдите снова.");
         } else {
-          setError(
-            "Не удалось проверить сессию. Проверьте сервер и обновите страницу или войдите снова.",
-          );
+          setError("Не удалось проверить сессию. Проверьте, запущен ли сервер.");
         }
       } finally {
         if (!controller.signal.aborted) setChecking(false);
       }
     }
 
-    void restoreSession();
-
+    void restore();
     return () => controller.abort();
   }, []);
 
@@ -167,36 +47,20 @@ export default function AccountPanel() {
     if (busyRef.current) return;
 
     const form = new FormData(event.currentTarget);
-
     busyRef.current = true;
     setBusy(true);
     setError("");
     setNotice("");
 
     try {
-      const result = await api<AuthResponse>("login", {
-        body: {
-          email: String(form.get("email") || "").trim(),
-          password: String(form.get("password") || ""),
-        },
+      const result = await authApi.login({
+        email: String(form.get("email") || "").trim().toLowerCase(),
+        password: String(form.get("password") || ""),
       });
-
-      tokenRef.current = result.token;
-      const saved = saveToken(result.token);
-
-      setUser(result.user);
-      setShowPassword(false);
-
-      if (!saved) {
-        setNotice(
-          "Вы вошли, но браузер запретил сохранение сессии. После обновления страницы потребуется войти снова.",
-        );
-      }
+      setToken(result.token);
+      router.push("/write");
     } catch (cause) {
-      setError(
-        cause instanceof Error ? cause.message : "Не удалось войти.",
-      );
-    } finally {
+      setError(cause instanceof Error ? cause.message : "Не удалось войти.");
       busyRef.current = false;
       setBusy(false);
     }
@@ -204,36 +68,14 @@ export default function AccountPanel() {
 
   async function handleLogout() {
     if (busyRef.current) return;
-
     busyRef.current = true;
     setBusy(true);
-    setError("");
-    setNotice("");
-
     try {
-      if (tokenRef.current) {
-        try {
-          await api<null>("logout", { token: tokenRef.current });
-        } catch (cause) {
-          if (
-            !(cause instanceof ApiError) ||
-            ![401, 403].includes(cause.status)
-          ) {
-            throw cause;
-          }
-        }
-      }
-
-      saveToken(null);
-      tokenRef.current = null;
-      setUser(null);
-      setShowPassword(false);
-      setNotice("Вы вышли из аккаунта.");
-    } catch (cause) {
-      setError(
-        cause instanceof Error ? cause.message : "Не удалось выйти.",
-      );
+      await authApi.logout().catch(() => null);
     } finally {
+      setToken(null);
+      setUser(null);
+      setNotice("Вы вышли из аккаунта.");
       busyRef.current = false;
       setBusy(false);
     }
@@ -260,50 +102,36 @@ export default function AccountPanel() {
           </div>
 
           <h2 id="login-title">
-            {user.first_name
-              ? `Привет, ${user.first_name}!`
-              : "Вы в WriteLens"}
+            {user.first_name ? `Привет, ${user.first_name}!` : "Вы в WriteLens"}
           </h2>
 
           <p className="card-description">
-            Ваш аккаунт готов. Продолжим вашу историю.
+            Продолжим? Новое эссе, история проверок и статистика — в кабинете.
           </p>
 
-          <dl className="wl-account-details">
-            <div>
-              <dt>Имя и фамилия</dt>
-              <dd>
-                {[user.first_name, user.last_name]
-                  .filter(Boolean)
-                  .join(" ") || "Не указаны"}
-              </dd>
-            </div>
-            <div>
-              <dt>Электронная почта</dt>
-              <dd>{user.email}</dd>
-            </div>
-          </dl>
+          <Link className="primary-button" href="/write">
+            Проверить эссе <span aria-hidden="true">↗</span>
+          </Link>
 
-          <p className="wl-account-note">
-            Форму проверки эссе и историю добавим на следующем этапе.
-          </p>
-
-          <button
-            className="primary-button"
-            type="button"
-            onClick={handleLogout}
-            disabled={busy}
-          >
-            {busy ? "Выходим…" : "Выйти из аккаунта"}
-            <span aria-hidden="true">↗</span>
-          </button>
+          <div className="card-bottom">
+            <Link className="registration-note" href="/profile">
+              Мой профиль
+            </Link>
+            <button
+              type="button"
+              className="registration-note"
+              onClick={handleLogout}
+              disabled={busy}
+              style={{ background: "none", border: 0, cursor: "pointer", font: "inherit" }}
+            >
+              {busy ? "Выходим…" : "Выйти"}
+            </button>
+          </div>
         </>
       ) : (
         <>
           <h2 id="login-title">Рады видеть вас</h2>
-          <p className="card-description">
-            Войдите в свой аккаунт WriteLens.
-          </p>
+          <p className="card-description">Войдите в свой аккаунт WriteLens.</p>
 
           <form onSubmit={handleLogin}>
             <fieldset className="wl-auth-fields" disabled={busy}>
@@ -335,12 +163,8 @@ export default function AccountPanel() {
                   <button
                     className="password-toggle"
                     type="button"
-                    onClick={() =>
-                      setShowPassword((previous) => !previous)
-                    }
-                    aria-label={
-                      showPassword ? "Скрыть пароль" : "Показать пароль"
-                    }
+                    onClick={() => setShowPassword((v) => !v)}
+                    aria-label={showPassword ? "Скрыть пароль" : "Показать пароль"}
                     aria-pressed={showPassword}
                   >
                     {showPassword ? "Скрыть" : "Показать"}
