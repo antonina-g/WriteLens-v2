@@ -1,0 +1,324 @@
+.page {
+  display: grid;
+  gap: 28px;
+  padding-top: 12px;
+}
+
+/* ---------- хиро ---------- */
+
+.hero {
+  position: relative;
+  min-height: 460px;
+  padding: 56px 0 40px;
+}
+
+.orb {
+  top: -60px;
+  right: -40px;
+}
+
+.heroCopy {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+}
+
+.heroTitle {
+  margin-top: 22px;
+  font-size: clamp(72px, 11vw, 168px);
+  text-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.heroText {
+  max-width: 400px;
+  margin: 26px 0 0;
+  color: var(--wl-muted);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.heroTicket {
+  z-index: 3;
+  right: 4%;
+  bottom: 40px;
+  font-size: 40px;
+  transform: rotate(-6deg);
+}
+
+.badge {
+  position: absolute;
+  z-index: 3;
+  right: 30%;
+  bottom: 24px;
+  display: grid;
+  place-items: center;
+  width: 120px;
+  height: 120px;
+  border: 1px solid var(--wl-line-strong);
+  border-radius: 50%;
+  background: rgba(7, 6, 11, 0.75);
+  backdrop-filter: blur(6px);
+}
+
+.badge svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: badgeSpin 20s linear infinite;
+}
+
+.badge text {
+  fill: var(--wl-text);
+  font-size: 9.6px;
+  font-weight: 800;
+  letter-spacing: 2.4px;
+}
+
+.badge span {
+  color: var(--wl-lime);
+  font-size: 30px;
+}
+
+@keyframes badgeSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- редактор ---------- */
+
+.editor {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 0;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+}
+
+.editorMain {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  padding: 24px;
+}
+
+.editorLabel {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.counter {
+  color: var(--wl-faint);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.essayInput {
+  min-height: 380px;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.warn {
+  margin: 0;
+  color: #ffc06b;
+  font-size: 13px;
+}
+
+.editorSide {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+  padding: 24px;
+  border-left: 1px solid var(--wl-line);
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.promptInput {
+  min-height: 110px;
+  font-size: 14px;
+}
+
+.hint {
+  color: var(--wl-faint);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.tips {
+  display: grid;
+  gap: 10px;
+  margin: 4px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px dashed var(--wl-line-strong);
+  list-style: none;
+  color: var(--wl-muted);
+  font-size: 13px;
+}
+
+.tips strong {
+  color: var(--wl-lime);
+  font-weight: 800;
+}
+
+.editorBar {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--wl-line);
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.barLeft {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.submit {
+  min-height: 54px;
+  padding: 0 28px;
+  font-size: 13px;
+}
+
+/* ---------- ожидание ---------- */
+
+.evaluating {
+  position: relative;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+  overflow: hidden;
+  padding: 32px;
+  border: 1px solid rgba(139, 92, 246, 0.4);
+  border-radius: 18px;
+  background:
+    radial-gradient(80% 120% at 0% 50%, rgba(139, 92, 246, 0.25), transparent 60%),
+    var(--wl-surface);
+}
+
+.evalOrb {
+  position: relative;
+}
+
+.evalCopy {
+  display: grid;
+  gap: 16px;
+}
+
+.evalTitle {
+  font-size: clamp(36px, 5vw, 64px);
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.evalSteps {
+  display: flex;
+  gap: 6px;
+  max-width: 520px;
+}
+
+.evalSteps span {
+  flex: 1;
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.evalSteps .stepDone {
+  background: var(--wl-lime);
+}
+
+.evalSteps .stepNow {
+  background: linear-gradient(90deg, var(--wl-lime), rgba(214, 255, 61, 0.15));
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.evalNote {
+  margin: 0;
+  color: var(--wl-faint);
+  font-size: 13px;
+}
+
+.errorBox {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.errorBox p {
+  flex: 1;
+  min-width: 240px;
+}
+
+.resultWrap {
+  scroll-margin-top: 90px;
+  padding-top: 16px;
+}
+
+@media (max-width: 1000px) {
+  .badge {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .editor {
+    grid-template-columns: 1fr;
+  }
+
+  .editorSide {
+    border-left: 0;
+    border-top: 1px solid var(--wl-line);
+  }
+
+  .orb {
+    right: -260px;
+    opacity: 0.7;
+  }
+
+  .heroTicket {
+    bottom: 0;
+    font-size: 30px;
+  }
+
+  .evaluating {
+    grid-template-columns: 1fr;
+  }
+
+  .evalOrb {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge svg,
+  .evalTitle,
+  .evalSteps .stepNow {
+    animation: none;
+  }
+}

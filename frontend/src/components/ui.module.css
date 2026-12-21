@@ -1,0 +1,412 @@
+/* Тема WriteLens в стиле референса: чёрный, лайм, фиолетовый неон */
+
+.theme {
+  --wl-bg: #07060b;
+  --wl-surface: #100f16;
+  --wl-surface-2: #17151f;
+  --wl-surface-3: #1f1c2a;
+  --wl-line: rgba(255, 255, 255, 0.09);
+  --wl-line-strong: rgba(255, 255, 255, 0.18);
+  --wl-text: #f5f3fa;
+  --wl-muted: #a19cb0;
+  --wl-faint: #6d6880;
+  --wl-lime: #d6ff3d;
+  --wl-lime-soft: rgba(214, 255, 61, 0.14);
+  --wl-ink: #0b0c03;
+  --wl-violet: #8b5cf6;
+  --wl-violet-2: #b46bff;
+  --wl-magenta: #e64bf5;
+  --wl-coral: #ff6a45;
+  --wl-coral-soft: rgba(255, 106, 69, 0.16);
+  --wl-radius: 14px;
+  --wl-display: var(--font-display), "Arial Narrow", "Roboto Condensed",
+    sans-serif;
+  --wl-body: var(--font-body), -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+
+  min-height: 100vh;
+  background: var(--wl-bg);
+  color: var(--wl-text);
+  font-family: var(--wl-body);
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+  overflow-x: clip;
+}
+
+.theme *,
+.theme *::before,
+.theme *::after {
+  box-sizing: border-box;
+}
+
+.theme ::selection {
+  background: var(--wl-lime);
+  color: var(--wl-ink);
+}
+
+.theme :focus-visible {
+  outline: 2px solid var(--wl-lime);
+  outline-offset: 3px;
+}
+
+/* ---------- типографика ---------- */
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--wl-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--wl-lime);
+  box-shadow: 0 0 12px var(--wl-lime);
+}
+
+.display {
+  margin: 0;
+  font-family: var(--wl-display);
+  font-style: italic;
+  font-weight: 900;
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.lime {
+  color: var(--wl-lime);
+}
+
+.muted {
+  color: var(--wl-muted);
+}
+
+/* ---------- кнопки ---------- */
+
+.btnLime,
+.btnGhost,
+.btnDanger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  font-family: var(--wl-body);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.btnLime {
+  background: var(--wl-lime);
+  color: var(--wl-ink);
+}
+
+.btnLime:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(214, 255, 61, 0.28);
+}
+
+.btnGhost {
+  background: transparent;
+  border-color: var(--wl-line-strong);
+  color: var(--wl-text);
+}
+
+.btnGhost:hover:not(:disabled) {
+  border-color: var(--wl-lime);
+  color: var(--wl-lime);
+}
+
+.btnDanger {
+  background: transparent;
+  border-color: rgba(255, 106, 69, 0.45);
+  color: var(--wl-coral);
+}
+
+.btnDanger:hover:not(:disabled) {
+  background: var(--wl-coral-soft);
+}
+
+.btnLime:disabled,
+.btnGhost:disabled,
+.btnDanger:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.arrow {
+  display: inline-block;
+  font-size: 15px;
+  line-height: 1;
+  transition: transform 0.18s ease;
+}
+
+.btnLime:hover .arrow,
+.btnGhost:hover .arrow {
+  transform: translate(2px, -2px);
+}
+
+/* ---------- карточки, чипы, билеты ---------- */
+
+.card {
+  background: linear-gradient(180deg, var(--wl-surface-2), var(--wl-surface));
+  border: 1px solid var(--wl-line);
+  border-radius: var(--wl-radius);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--wl-line-strong);
+  color: var(--wl-text);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.levelChip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--wl-lime);
+  color: var(--wl-ink);
+  font-family: var(--wl-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 20px;
+  line-height: 1.1;
+}
+
+.ticket {
+  position: absolute;
+  padding: 14px 18px;
+  border-radius: 6px;
+  background: var(--wl-lime);
+  color: var(--wl-ink);
+  font-family: var(--wl-display);
+  font-style: italic;
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.95;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.ticket small {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--wl-body);
+  font-style: normal;
+  font-weight: 800;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+/* ---------- поля ввода ---------- */
+
+.field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.label {
+  color: var(--wl-muted);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  border: 1px solid var(--wl-line-strong);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--wl-text);
+  font: inherit;
+  font-size: 15px;
+  transition:
+    border-color 0.18s ease,
+    background 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.input {
+  min-height: 50px;
+  padding: 0 16px;
+}
+
+.textarea {
+  padding: 14px 16px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--wl-faint);
+}
+
+.input:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--wl-lime);
+  background: rgba(214, 255, 61, 0.03);
+  box-shadow: 0 0 0 4px rgba(214, 255, 61, 0.08);
+}
+
+/* ---------- сообщения ---------- */
+
+.error,
+.notice {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.error {
+  border: 1px solid rgba(255, 106, 69, 0.4);
+  background: var(--wl-coral-soft);
+  color: #ffb5a3;
+}
+
+.notice {
+  border: 1px solid rgba(214, 255, 61, 0.3);
+  background: var(--wl-lime-soft);
+  color: var(--wl-lime);
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* ---------- светящийся тор (вместо 3D-картинки с референса) ---------- */
+
+.orb {
+  position: absolute;
+  pointer-events: none;
+  aspect-ratio: 1;
+  perspective: 900px;
+}
+
+.orbGlow {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(180, 107, 255, 0.55),
+    rgba(139, 92, 246, 0.18) 45%,
+    transparent 70%
+  );
+  filter: blur(40px);
+}
+
+.orbRing {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    #2b0a52,
+    #8b5cf6,
+    #e64bf5,
+    #ff8a4c,
+    #b46bff,
+    #3b0f6e,
+    #8b5cf6,
+    #2b0a52
+  );
+  -webkit-mask: radial-gradient(
+    circle,
+    transparent 46%,
+    #000 48%,
+    #000 66%,
+    transparent 68%
+  );
+  mask: radial-gradient(
+    circle,
+    transparent 46%,
+    #000 48%,
+    #000 66%,
+    transparent 68%
+  );
+  filter: saturate(1.25) drop-shadow(0 0 24px rgba(230, 75, 245, 0.45));
+  animation: orbA 16s linear infinite;
+}
+
+.orbRing + .orbRing {
+  inset: 10%;
+  opacity: 0.85;
+  animation: orbB 22s linear infinite;
+}
+
+@keyframes orbA {
+  from {
+    transform: rotateX(62deg) rotateY(-18deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(62deg) rotateY(-18deg) rotateZ(360deg);
+  }
+}
+
+@keyframes orbB {
+  from {
+    transform: rotateY(68deg) rotateX(14deg) rotateZ(360deg);
+  }
+  to {
+    transform: rotateY(68deg) rotateX(14deg) rotateZ(0deg);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbRing,
+  .orbRing + .orbRing,
+  .spinner {
+    animation-duration: 0s;
+  }
+}
